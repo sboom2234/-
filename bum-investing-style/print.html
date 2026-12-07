@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>투자하는 범 엣지 맵</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+:root{--or:#ff7a00;--or2:#ffb066;--pale:#fff3e6;--ink:#1a1410;--mut:#5d5248;--line:#f0d9c2}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Noto Sans KR",sans-serif;color:var(--ink);font-size:10.5pt;line-height:1.85;word-break:keep-all;overflow-wrap:break-word;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;padding:0}
+.page:last-child{page-break-after:auto}
+.body{padding:14mm 18mm 18mm}
+h1,h2,.disp{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;letter-spacing:-.01em}
+h2{font-size:21pt;line-height:1.3;margin:0 0 5mm}
+h3{font-size:12.5pt;margin:0 0 2.5mm;line-height:1.45;font-weight:900}
+p{margin:0 0 4.5mm}
+b{font-weight:700}
+.hl{background:linear-gradient(transparent 60%,#ffd2a3 60%)}
+/* header band with stripes */
+.top{height:30mm;background:var(--or);position:relative;padding:0 18mm;display:flex;align-items:center;color:#fff}
+.top .disp{font-size:12pt;position:relative;z-index:2}
+.top .num{font-family:"Black Han Sans";font-size:30pt;margin-right:5mm;position:relative;z-index:2;color:var(--ink)}
+.top svg{position:absolute;right:0;top:0;height:30mm;width:120mm}
+.foot{position:absolute;bottom:8mm;left:18mm;right:18mm;display:flex;justify-content:space-between;font-size:8pt;color:var(--mut);border-top:1px solid var(--line);padding-top:2.5mm}
+/* cover */
+.cover{background:var(--or);color:var(--ink)}
+.cover svg.stripes{position:absolute;inset:0;width:100%;height:100%}
+.cover .ct{position:absolute;left:18mm;right:18mm;top:68mm}
+.cover .tag{display:inline-block;background:var(--ink);color:#fff;font-weight:700;font-size:10pt;padding:1.5mm 4mm;border-radius:1mm;margin-bottom:8mm}
+.cover h1{font-size:44pt;line-height:1.15;margin:0 0 8mm;color:#fff;text-shadow:0 0 0 #000}
+.cover h1 span{color:var(--ink)}
+.cover .sub{font-size:13pt;line-height:1.8;font-weight:500;max-width:150mm;background:rgba(255,255,255,.92);padding:6mm 7mm;border-radius:2mm}
+.cover .bot{position:absolute;right:18mm;bottom:9mm;font-size:9pt;font-weight:500}
+/* blocks */
+.lead{font-size:12pt;line-height:1.85;padding:6mm 7mm;background:var(--pale);border-left:2mm solid var(--or);border-radius:0 2mm 2mm 0;margin-bottom:7mm}
+.card{border:1px solid var(--line);border-radius:3mm;padding:5mm 6mm;margin-bottom:5mm;break-inside:avoid}
+.card.or{background:var(--pale);border-color:var(--or2)}
+.card.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card.dark h3{color:var(--or)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:2mm 1.5mm;margin:2mm 0 3mm}
+.flow span{border:1px solid var(--line);background:#fff;border-radius:10mm;padding:.8mm 3.2mm;font-size:9.5pt;white-space:nowrap;line-height:1.6}
+.flow .k{background:var(--or);color:#fff;border-color:var(--or);font-weight:700}
+.flow .g{background:#8a7f75;border-color:#8a7f75;color:#fff;font-weight:700}
+.flow i{font-style:normal;color:var(--mut);font-size:9pt}
+/* funnel */
+.fun{display:grid;grid-template-columns:1fr 13mm;gap:4mm;margin:2mm 0 6mm}
+.fl{display:grid;gap:2.5mm}
+.fl div{margin:0 auto;width:100%;background:var(--pale);border:1px solid var(--or2);border-radius:2mm;padding:3mm 5mm;line-height:1.6}
+.fl b{font-family:"Black Han Sans";font-weight:400;font-size:13pt;margin-right:3mm}
+.fl small{display:block;color:#c25a00;font-weight:700;font-size:9pt;margin-top:.5mm}
+.rail{background:linear-gradient(#ffd2a3,var(--or));border-radius:6mm;display:flex;align-items:center;justify-content:center}
+.rail span{writing-mode:vertical-rl;font-weight:900;font-size:10pt;color:var(--ink);letter-spacing:.15em}
+/* step */
+.step{display:grid;grid-template-columns:14mm 1fr;gap:4mm;padding:5mm 0;border-top:1px solid var(--line);break-inside:avoid}
+.step .n{font-family:"Black Han Sans";font-size:28pt;color:var(--or);line-height:1}
+.why{background:var(--pale);border-radius:2mm;padding:3mm 4.5mm;font-size:10pt;margin-top:1mm}
+.why b{color:#c25a00}
+.chips{display:flex;flex-wrap:wrap;gap:1.5mm;margin:1mm 0 3mm}
+.chips span{font-size:9pt;padding:.5mm 2.8mm;border-radius:1mm;background:#fff;border:1px solid var(--or2)}
+.chips .s{background:var(--or);color:#fff;border-color:var(--or)}
+.cyc{display:grid;grid-template-columns:repeat(3,1fr);margin:2mm 0 4mm;border-radius:2mm;overflow:hidden}
+.cyc div{padding:3.5mm 4mm;font-size:9.5pt;line-height:1.65}
+.cyc div:nth-child(1){background:#ffe7cf}.cyc div:nth-child(2){background:#ffbf80}.cyc div:nth-child(3){background:var(--ink);color:#fff}
+.cyc b{display:block;font-family:"Black Han Sans";font-weight:400;font-size:13pt;margin-bottom:1mm}
+.cyc div:nth-child(3) b{color:var(--or)}
+.cyc small{display:block;margin-top:2mm;font-size:8.5pt;font-weight:700}
+/* edges */
+.edge{display:grid;grid-template-columns:9mm 1fr 34mm;gap:3mm;align-items:start;padding:3.5mm 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.edge .r{font-family:"Black Han Sans";font-size:16pt;color:var(--or);line-height:1.2}
+.edge h3{font-size:11pt;margin-bottom:1mm}
+.edge p{margin:0;font-size:9.5pt;color:var(--mut);line-height:1.7}
+.bar{height:3mm;background:var(--line);border-radius:2mm;overflow:hidden;margin-top:2mm}
+.bar i{display:block;height:100%;background:var(--or)}
+.bl{font-size:8.5pt;color:var(--mut);text-align:right;margin-top:1mm}
+table{width:100%;border-collapse:collapse;font-size:9.2pt;line-height:1.65}
+th{background:var(--ink);color:#fff;text-align:left;font-weight:700;padding:2.5mm 2.5mm}
+td{padding:3mm 2.5mm;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#fffaf4}
+td:first-child{font-weight:700;width:24mm}
+ol{margin:0;padding-left:5mm}
+ol li{margin-bottom:2mm}
+.note{font-size:9pt;color:var(--mut)}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="page cover">
+ <svg class="stripes" viewBox="0 0 210 297" preserveAspectRatio="none" aria-hidden="true">
+  <g fill="#1a1410">
+   <path d="M0 18 C40 22 70 10 104 26 C80 28 46 34 0 34Z"/>
+   <path d="M210 40 C170 46 150 34 118 52 C150 54 180 58 210 56Z"/>
+   <path d="M0 236 C30 240 64 228 92 244 C64 248 30 252 0 252Z"/>
+   <path d="M210 210 C176 216 150 206 126 222 C156 226 186 228 210 228Z"/>
+   <path d="M210 262 C180 266 160 258 140 272 C166 276 190 278 210 278Z"/>
+   <path d="M0 278 C22 280 44 272 60 284 C40 288 20 290 0 290Z"/>
+  </g>
+ </svg>
+ <div class="ct">
+  <div class="tag">투자 방식 분석 · 엣지 맵</div>
+  <h1>투자하는 범,<br><span>숲부터 보는</span><br>탑다운 투자</h1>
+  <div class="sub">매크로에서 출발해 다음 병목이 생길 산업을 먼저 찍고,<br>그 안의 대장주를 차트의 추세로 사고파는 방식.<br>무엇이 진짜 엣지이고, 어떻게 콘텐츠로 팔 수 있는지 정리했다.</div>
+ </div>
+ <div class="bot">2026년 12월 정리본</div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page">
+ <div class="top"><span class="num">01</span><span class="disp">한눈에 보는 결론</span>
+  <svg viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true"><g fill="#1a1410"><path d="M120 4 C100 7 88 2 70 9 C88 10 104 11 120 10Z"/><path d="M120 18 C104 21 94 16 82 23 C96 24 110 25 120 24Z"/></g></svg>
+ </div>
+ <div class="body">
+  <h2>숲 → 길목 → 나무 → 타이밍,<br>네 단계를 ‘추세’ 하나로 꿴다</h2>
+  <div class="lead">개인 투자자 대부분은 종목(나무)부터 공부한다.<br>범은 반대로 <b>돈의 흐름(매크로)</b>에서 출발한다. 그다음 <b>다음 병목이 생길 산업</b>을 먼저 찍고, 그 안의 <b>대장주</b>를 고른 뒤, <b>차트의 추세</b>로 사고판다.<br>네 단계 모두를 ‘상승 추세냐, 하락 추세냐’라는 하나의 기준으로 판단한다는 점이 가장 큰 특징이다.</div>
+
+  <div class="fun">
+   <div class="fl">
+    <div style="width:100%"><b>① 매크로</b>물가·고용·금리·채권·원자재 + 외교·지정학·정치<small>결론: 증시의 큰 방향 (상단·하단)</small></div>
+    <div style="width:92%"><b>② 주도 산업</b>AI 사이클의 국면 전환에서 ‘다음 병목’ 찾기<small>결론: 다음에 돈이 몰릴 산업</small></div>
+    <div style="width:84%"><b>③ 기업</b>그 산업이 가장 필요로 하는 기업, 대장주<small>결론: 섹터 지도와 대장주</small></div>
+    <div style="width:76%"><b>④ 차트</b>상승 추세면 진입, 추세가 꺾이면 이탈<small>결론: 매수·매도 타이밍</small></div>
+   </div>
+   <div class="rail"><span>공통 기준 · 추세</span></div>
+  </div>
+  <p class="note">위로 갈수록 시간축이 길고(수개월~수년), 아래로 갈수록 짧다(수일~수주).<br>범의 진짜 강점은 위의 두 칸, 매크로와 주도 산업에 있다.</p>
+
+</div>
+ <div class="foot"><span>투자하는 범 · 엣지 맵</span><span>2</span></div>
+</section>
+
+<section class="page">
+ <div class="top"><span class="num">02</span><span class="disp">한 줄 스토리</span>
+  <svg viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true"><g fill="#1a1410"><path d="M120 4 C100 7 88 2 70 9 C88 10 104 11 120 10Z"/><path d="M120 18 C104 21 94 16 82 23 C96 24 110 25 120 24Z"/></g></svg>
+ </div>
+ <div class="body">
+  <h2>“기업이 좋아도 돈이 마르면 주가는 꺾인다. 그래서 돈부터 본다.”</h2>
+  <p>주식은 기업에 투자하는 것이라는 인식 때문에, 개인 투자자들은 ‘이 회사가 뭘 하는지, 왜 올랐는지’를 가장 먼저 파고든다.</p>
+  <p>하지만 연준이 빅스텝, 자이언트스텝으로 금리를 올리는 국면이라면 이야기가 달라진다. 아무리 잘 나가는 기업도 자금 조달이 막혀 거꾸러질 수 있다.</p>
+  <p>증권사 애널리스트가 증시의 상단과 하단을 제시할 때도 개별 기업이 아니라 금리, 유가, 물가, 연준 스탠스, 소비·투자 심리 같은 매크로로 설명한다. 매크로는 어렵지만 <b>증시의 큰 방향을 알려주는 지도</b>이고, 범은 이것을 매일 놓치지 않고 결론까지 낸다.</p>
+  <h2 style="margin-top:9mm">같은 시장, 반대 방향의 공부</h2>
+  <div class="cols">
+   <div class="card">
+    <h3>일반 개인 투자자 (바텀업)</h3>
+    <div class="flow"><span class="g">종목 리포트</span><i>→</i><span>기업 분석</span><i>→</i><span>산업은 대충</span><i>→</i><span>매크로는 패스</span></div>
+    <p style="margin:0">나무 하나는 잘 안다.<br>하지만 숲 전체에 불이 났는지는 모른다.<br>그래서 하루하루 등락에 휘둘리기 쉽다.</p>
+   </div>
+   <div class="card or">
+    <h3>투자하는 범 (탑다운)</h3>
+    <div class="flow"><span class="k">매크로</span><i>→</i><span>주도 산업 사이클</span><i>→</i><span>대장주</span><i>→</i><span>차트 추세</span></div>
+    <p style="margin:0">종목 하나하나를 빡빡하게 알지는 않는다.<br>대신 숲의 방향과 다음 길목을 먼저 잡는다.<br>그래서 큰 흐름을 타는 투자가 된다.</p>
+   </div>
+  </div>
+
+</div>
+ <div class="foot"><span>투자하는 범 · 엣지 맵</span><span>3</span></div>
+</section>
+
+<section class="page">
+ <div class="top"><span class="num">03</span><span class="disp">4단계 상세 · 매크로</span>
+  <svg viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true"><g fill="#1a1410"><path d="M120 4 C100 7 88 2 70 9 C88 10 104 11 120 10Z"/><path d="M120 18 C104 21 94 16 82 23 C96 24 110 25 120 24Z"/></g></svg>
+ </div>
+ <div class="body">
+  <h2>4단계를 하나씩</h2>
+  <div class="step">
+   <div class="n">1</div>
+   <div>
+    <h3>매크로: 돈의 흐름을 읽어 증시의 큰 방향을 정한다</h3>
+    <div class="chips"><span>물가</span><span>고용</span><span>금리</span><span>채권</span><span>원자재</span><span>외교</span><span>지정학</span><span>정치</span></div>
+    <div class="flow"><span>8개 지표</span><i>→</i><span>연준의 물가 컨트롤</span><i>→</i><span>돈의 흐름</span><i>→</i><span class="k">증시 방향성</span></div>
+    <p>예를 들어 고용 데이터라면, 그중 어떤 세부 지표를 봐야 하는지, 그것이 금리·연준과 어떻게 연결되는지까지 짚는다. 그리고 “그래서 증시는 큰 틀에서 이렇게 갈 것”이라고 결론을 낸다.</p>
+    <p>하루 홀짝 맞히기가 아니다. “연준이 이 스탠스를 유지하고 지표가 이 방향으로 가면, 증시는 이렇게 움직인다”는 큰 틀을 주는 것이다.</p>
+    <p>AI 버블이 왜 아직 터지지 않는지도 매크로로 설명한 적이 있다. (구체적인 내용은 추후 보충)</p>
+    <div class="why"><b>왜 강점인가</b><br>어렵고 지루해서 대부분이 건너뛰는 영역을, 매일 꾸준히 ‘결론이 있는 형태’로 풀어 준다.</div>
+   </div>
+  </div>
+
+</div>
+ <div class="foot"><span>투자하는 범 · 엣지 맵</span><span>4</span></div>
+</section>
+
+<section class="page">
+ <div class="top"><span class="num">04</span><span class="disp">4단계 상세 · 산업, 기업, 차트</span>
+  <svg viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true"><g fill="#1a1410"><path d="M120 4 C100 7 88 2 70 9 C88 10 104 11 120 10Z"/><path d="M120 18 C104 21 94 16 82 23 C96 24 110 25 120 24Z"/></g></svg>
+ </div>
+ <div class="body">
+  <div class="step" style="border-top:0;padding-top:0">
+   <div class="n">2</div>
+   <div>
+    <h3>주도 산업: 거대 사이클의 국면 전환에서 ‘다음 병목’을 찾는다</h3>
+    <p>국장식 테마주 돌리기가 아니다. AI라는 거대 산업 사이클이 지금 어느 국면에 있고, 다음엔 어디로 넘어가는지를 본다.</p>
+    <p>그리고 이것은 혼자만의 상상이 아니라, 과거 기술 사이클에서 반복된 패턴을 근거로 가져온다.</p>
+    <div class="cyc">
+     <div><b>짓기</b>인프라 구축 단계.<br>메모리·반도체가 주도.<br>(삼성전자·하이닉스 열풍)<small>지나간 국면</small></div>
+     <div><b>쓰기</b>AI를 실제로 쓰기 시작.<br>쓰는 곳에서 새 병목 발생.<br>→ 보안이 병목<small>지금 부각 중 · 여름에 먼저 지목</small></div>
+     <div><b>증명</b>AI가 생산성 혁신으로<br>수익성을 증명하는 구간.<br>→ 바이오<small>범이 보는 다음 사이클</small></div>
+    </div>
+    <div class="why"><b>왜 강점인가</b><br>모두가 메모리에 열광하던 올해 여름, “다음은 보안”이라고 말했다. 그 예측이 지금 현실이 되고 있다.<br>그리고 이미 그다음인 바이오를 이야기하고 있다. 결과가 기록으로 남는, 미리 한 예측이다.</div>
+   </div>
+  </div>
+  <div class="step">
+   <div class="n">3</div>
+   <div>
+    <h3>기업: 그 산업이 가장 필요로 하는 기업, 대장주를 고른다</h3>
+    <p>주도 산업이 정해지면, 그 안에서 어떤 기업이 어떤 역할을 하는지 정리한다. 산업이 가장 많이 필요로 하는 기업은 어디인지, 누가 대장주인지를 본다.</p>
+    <p style="margin:0">종목 공부가 출발점이 아니라 <b class="hl">위 두 단계의 결론을 담는 그릇</b>이라는 점이 일반 투자자와 다르다.</p>
+   </div>
+  </div>
+
+  <div class="step">
+   <div class="n">4</div>
+   <div>
+    <h3>차트: 추세를 따라 들어가고 나온다</h3>
+    <div class="cols" style="margin:1mm 0 4mm">
+     <div class="card" style="margin:0;padding:3.5mm 5mm"><b>진입</b><br>상승 추세가 확인될 때</div>
+     <div class="card or" style="margin:0;padding:3.5mm 5mm"><b>이탈</b><br>추세가 꺾일 때</div>
+    </div>
+    <p>매수·매도 자체는 단순한 추세 추종 트레이딩이다.</p>
+    <p style="margin:0">중요한 것은 1~3단계에서도 같은 ‘추세’ 기준을 쓴다는 점이다. 그래서 판단 전체가 하나의 언어로 일관된다.</p>
+   </div>
+  </div>
+ </div>
+ <div class="foot"><span>투자하는 범 · 엣지 맵</span><span>5</span></div>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page">
+ <div class="top"><span class="num">05</span><span class="disp">엣지 분석</span>
+  <svg viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true"><g fill="#1a1410"><path d="M120 4 C100 7 88 2 70 9 C88 10 104 11 120 10Z"/><path d="M120 18 C104 21 94 16 82 23 C96 24 110 25 120 24Z"/></g></svg>
+ </div>
+ <div class="body">
+  <h2>진짜 남들과 다른 건,<br>세 가지가 한 사람 안에서 연결된다는 것</h2>
+  <p>매크로 분석가도, 사이클 분석가도, 차트 트레이더도 각각은 많다.<br>범의 희소성은 <b>세 능력이 같은 기준(추세)으로 이어져 있다</b>는 데 있다. 세 원이 겹치는 한가운데가 엣지다.</p>
+  <div style="display:grid;grid-template-columns:82mm 1fr;gap:6mm;align-items:center;margin-bottom:4mm">
+   <svg viewBox="0 0 300 270" width="100%" aria-label="벤 다이어그램">
+    <circle cx="105" cy="100" r="80" fill="#ff7a00" fill-opacity=".35" stroke="#ff7a00"/>
+    <circle cx="195" cy="100" r="80" fill="#ffb066" fill-opacity=".35" stroke="#ff9a3d"/>
+    <circle cx="150" cy="175" r="80" fill="#1a1410" fill-opacity=".12" stroke="#1a1410"/>
+    <circle cx="150" cy="125" r="24" fill="#1a1410"/>
+    <g font-family="Noto Sans KR" text-anchor="middle" fill="#1a1410">
+     <text x="78" y="78" font-size="13" font-weight="900">매크로</text><text x="78" y="95" font-size="10">언제 (방향)</text>
+     <text x="222" y="78" font-size="13" font-weight="900">산업 사이클</text><text x="222" y="95" font-size="10">어디 (병목)</text>
+     <text x="150" y="226" font-size="13" font-weight="900">추세 규율</text><text x="150" y="243" font-size="10">어떻게 (진입·이탈)</text>
+     <text x="150" y="130" font-size="12" font-weight="900" fill="#ff7a00">엣지</text>
+    </g>
+   </svg>
+   <div>
+    <div class="card" style="padding:3.5mm 5mm;margin-bottom:3mm"><h3 style="font-size:10.5pt;margin-bottom:.5mm">매크로만 있으면</h3><p class="note" style="margin:0">방향은 맞혀도 무엇을 살지 모른다.</p></div>
+    <div class="card" style="padding:3.5mm 5mm;margin-bottom:3mm"><h3 style="font-size:10.5pt;margin-bottom:.5mm">사이클만 있으면</h3><p class="note" style="margin:0">좋은 산업을 찍어도 금리 충격에 같이 무너진다.</p></div>
+    <div class="card" style="padding:3.5mm 5mm;margin:0"><h3 style="font-size:10.5pt;margin-bottom:.5mm">차트만 있으면</h3><p class="note" style="margin:0">흔한 기술적 분석. 왜 오르는지 모르니 큰 돈을 오래 싣지 못한다.</p></div>
+   </div>
+  </div>
+
+</div>
+ <div class="foot"><span>투자하는 범 · 엣지 맵</span><span>6</span></div>
+</section>
+
+<section class="page">
+ <div class="top"><span class="num">06</span><span class="disp">엣지 순위</span>
+  <svg viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true"><g fill="#1a1410"><path d="M120 4 C100 7 88 2 70 9 C88 10 104 11 120 10Z"/><path d="M120 18 C104 21 94 16 82 23 C96 24 110 25 120 24Z"/></g></svg>
+ </div>
+ <div class="body">
+  <h2>엣지 순위:<br>얼마나 드문가</h2>
+  <div id="edges"></div>
+  <p class="note" style="margin-top:3mm">막대는 ‘같은 걸 하는 사람이 얼마나 드문가’에 대한 정성 평가다. 데이터가 아니라 판단이다.</p>
+ </div>
+ <div class="foot"><span>투자하는 범 · 엣지 맵</span><span>7</span></div>
+</section>
+
+<!-- PAGE 6 -->
+<section class="page">
+ <div class="top"><span class="num">07</span><span class="disp">콘텐츠 전략</span>
+  <svg viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true"><g fill="#1a1410"><path d="M120 4 C100 7 88 2 70 9 C88 10 104 11 120 10Z"/><path d="M120 18 C104 21 94 16 82 23 C96 24 110 25 120 24Z"/></g></svg>
+ </div>
+ <div class="body">
+  <h2>엣지는 매크로·사이클에,<br>수요는 종목·차트에 있다</h2>
+  <p>사람들이 좋아하는 것(수요)과 범만 잘하는 것(엣지)이 정확히 엇갈린다.</p>
+  <p>그래서 <b>엣지 콘텐츠로 신뢰를 쌓고, 수요 콘텐츠로 사람을 모은 뒤, 둘을 연결</b>하는 구조가 맞다. 오른쪽 위 ‘AI 사이클 지도’가 간판 상품이다.</p>
+  <svg viewBox="0 0 520 300" width="100%" aria-label="수요와 엣지 매트릭스" style="margin:2mm 0 5mm">
+   <rect x="275" y="15" width="235" height="125" fill="#ff7a00" fill-opacity=".12"/>
+   <line x1="40" y1="140" x2="510" y2="140" stroke="#f0d9c2"/><line x1="275" y1="15" x2="275" y2="265" stroke="#f0d9c2"/>
+   <line x1="40" y1="265" x2="510" y2="265" stroke="#5d5248"/><line x1="40" y1="15" x2="40" y2="265" stroke="#5d5248"/>
+   <g font-family="Noto Sans KR" fill="#1a1410">
+    <text x="510" y="288" text-anchor="end" font-size="11" fill="#5d5248">대중 수요 (사람들이 좋아함) →</text>
+    <text transform="translate(26,15) rotate(90)" font-size="11" fill="#5d5248">← 범의 엣지 (범만 잘함)</text>
+    <text x="502" y="32" text-anchor="end" font-size="11" font-weight="700" fill="#ff7a00">간판 상품 영역</text>
+    <text x="50" y="255" font-size="10" fill="#5d5248">우선순위 낮음</text>
+    <circle cx="157" cy="60" r="8" fill="#ff9a3d"/><text x="171" y="64" font-size="12" font-weight="700">매크로 한마디</text>
+    <circle cx="407" cy="40" r="10" fill="#ff7a00"/><text x="393" y="44" text-anchor="end" font-size="12" font-weight="700">AI 사이클 지도</text>
+    <circle cx="298" cy="90" r="8" fill="#ff9a3d"/><text x="312" y="94" font-size="12" font-weight="700">콜 기록장</text>
+    <circle cx="444" cy="140" r="8" fill="#ff9a3d"/><text x="430" y="132" text-anchor="end" font-size="12" font-weight="700">섹터 한 장 지도</text>
+    <circle cx="425" cy="220" r="8" fill="#8a7f75"/><text x="411" y="224" text-anchor="end" font-size="12" font-weight="700">추세 타점</text>
+   </g>
+  </svg>
+
+</div>
+ <div class="foot"><span>투자하는 범 · 엣지 맵</span><span>8</span></div>
+</section>
+
+<section class="page">
+ <div class="top"><span class="num">08</span><span class="disp">콘텐츠 예시 · 매크로 한마디</span>
+  <svg viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true"><g fill="#1a1410"><path d="M120 4 C100 7 88 2 70 9 C88 10 104 11 120 10Z"/><path d="M120 18 C104 21 94 16 82 23 C96 24 110 25 120 24Z"/></g></svg>
+ </div>
+ <div class="body">
+  <h2>「오늘의 매크로 한마디」<br>이렇게 만든다</h2>
+  <div class="card or">
+   <h3>다섯 단계 구성</h3>
+   <ol>
+    <li><b>결론부터 두 갈래로</b><br>“이번 주 고용이 이렇게 나오면 증시는 오른다, 저렇게 나오면 내린다.”</li>
+    <li><b>왜 이번 주에 이 지표인가</b><br>고용 데이터 중 꼭 봐야 할 한 가지만.</li>
+    <li><b>연결 고리</b><br>고용 → 연준 → 금리 → 돈의 흐름, 한 줄씩.</li>
+    <li><b>범의 베팅</b><br>어느 쪽에 무게를 두는지와 그 근거.</li>
+    <li><b>다음 주 채점</b><br>결과가 나오면 맞았는지 공개.</li>
+   </ol>
+   <div class="cols" style="margin-top:3mm">
+    <div class="card" style="margin:0;padding:3mm 4mm;background:#fff"><b>시나리오 A</b><br>고용 둔화 → 금리 인하 기대 → 상승</div>
+    <div class="card" style="margin:0;padding:3mm 4mm;background:#fff"><b>시나리오 B</b><br>고용 과열 → 긴축 우려 → 하락</div>
+   </div>
+   <p class="note" style="margin:2mm 0 0">시나리오 내용은 형식을 보여주기 위한 예시다.</p>
+  </div>
+ </div>
+ <div class="foot"><span>투자하는 범 · 엣지 맵</span><span>9</span></div>
+</section>
+
+<!-- PAGE 7 -->
+<section class="page">
+ <div class="top"><span class="num">09</span><span class="disp">시리즈 설계와 구독자 여정</span>
+  <svg viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true"><g fill="#1a1410"><path d="M120 4 C100 7 88 2 70 9 C88 10 104 11 120 10Z"/><path d="M120 18 C104 21 94 16 82 23 C96 24 110 25 120 24Z"/></g></svg>
+ </div>
+ <div class="body">
+  <h2>다섯 개 시리즈, 하나의 깔때기</h2>
+  <table>
+   <thead><tr><th>시리즈</th><th>역할</th><th>셀링 포인트 (훅)</th><th>포맷</th><th>주의할 점</th></tr></thead>
+   <tbody id="series"></tbody>
+  </table>
+
+  <h3 style="margin-top:8mm;font-size:13pt">구독자 여정</h3>
+  <div class="flow" style="gap:2.5mm 1.5mm">
+   <span>차트·섹터 지도로 유입</span><i>→</i><span>사이클 지도로 “먼저 본다” 체감</span><i>→</i><span>매크로 한마디로 매일 재방문</span><i>→</i><span class="k">콜 기록장으로 신뢰 확정</span><i>→</i><span>큰 돈 투자자 대상 심화 상품</span>
+  </div>
+
+  <div class="card dark" style="margin-top:6mm">
+   <h3>포지셔닝 한 문장</h3>
+   <p style="font-size:13pt;line-height:1.7;margin:0 0 3mm;font-weight:700">“하루 등락에 휘둘리지 않고, 큰 돈을 큰 흐름에 싣고 싶은 사람을 위한 탑다운 투자.”</p>
+   <p style="margin:0;font-size:10pt;color:#e6d9cc">단타 정보가 넘치는 시장에서, 숲을 먼저 보여주는 사람은 그 자체로 차별화된다.</p>
+  </div>
+ </div>
+ <div class="foot"><span>투자하는 범 · 엣지 맵</span><span>10</span></div>
+</section>
+
+<!-- PAGE 8 -->
+<section class="page">
+ <div class="top"><span class="num">10</span><span class="disp">보완할 점</span>
+  <svg viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true"><g fill="#1a1410"><path d="M120 4 C100 7 88 2 70 9 C88 10 104 11 120 10Z"/><path d="M120 18 C104 21 94 16 82 23 C96 24 110 25 120 24Z"/></g></svg>
+ </div>
+ <div class="body">
+  <h2>약점을 미리 설계에 넣기</h2>
+  <div class="cols" id="risks"></div>
+
+  <div class="card" style="margin-top:6mm">
+   <h3>추후 보충할 것</h3>
+   <p style="margin:0">범이 매크로로 설명한 ‘AI 버블이 아직 터지지 않는 이유’. 내용이 생각나면 이 부분에 채워 넣는다.</p>
+  </div>
+  <div class="card">
+   <h3>메모</h3>
+   <p>원문 음성 메모의 ‘보완주’는, AI ‘쓰기’ 국면의 병목이라는 맥락상 <b>보안주(사이버보안)</b>로 해석했다.</p>
+   <p style="margin:0">이 문서는 사용자가 정리한 범의 투자 방식을 바탕으로 작성했으며, 범 본인의 발언을 직접 확인한 것은 아니다.</p>
+  </div>
+ </div>
+ <div class="foot"><span>투자하는 범 · 엣지 맵</span><span>11</span></div>
+</section>
+
+<script>
+{
+const edges=[
+ {t:'미리 한 예측이 기록으로 남는다',d:'여름에 “메모리 다음은 보안”이라 말했고 지금 현실화. 바이오라는 다음 예측도 이미 걸어 두었다. 사후 해설이 아니라 사전 예측이라는 증거.',v:95,l:'매우 높음'},
+ {t:'사이클 국면 전환으로 다음 병목을 찾는다',d:'짓기 → 쓰기 → 증명. 과거 기술 사이클의 반복 패턴을 근거로, 테마가 아닌 구조로 주도 산업을 찍는다.',v:90,l:'매우 높음'},
+ {t:'매크로를 매일, 결론까지 풀어 준다',d:'어려워서 다들 건너뛰는 영역을 꾸준히 “그래서 증시는 이렇게 간다”로 정리. 꾸준함 자체가 진입장벽.',v:80,l:'매우 높음'},
+ {t:'네 단계를 ‘추세’ 하나로 관통한다',d:'매크로·산업·기업·차트를 같은 기준으로 판단하니 결정이 흔들리지 않고, 설명도 일관된다.',v:70,l:'높음'},
+ {t:'대장주를 산업의 필요에서 거꾸로 찾는다',d:'종목이 출발점이 아니라, 산업이 가장 필요로 하는 기업을 찾는 방식. 다만 기업 디테일 자체는 강점이 아니다.',v:50,l:'보통'},
+ {t:'차트 진입·이탈',d:'추세 추종은 검증된 방법이지만 흔하다. 위 단계와 묶일 때 힘이 생긴다.',v:30,l:'낮음'}
+];
+document.getElementById('edges').innerHTML=edges.map((e,i)=>`<div class="edge"><div class="r">${i+1}</div><div><h3>${e.t}</h3><p>${e.d}</p></div><div><div class="bar"><i style="width:${e.v}%"></i></div><div class="bl">희소성 ${e.l}</div></div></div>`).join('');
+const series=[
+ ['오늘의 매크로 한마디','권위<br>재방문','“이번 주 딱 하나만 보면 된다”<br>+ 결론 두 갈래 먼저','스레드 짧은 글,<br>쇼츠 60초, 주간 결산','어려운 용어 대신 결론과 시나리오를 먼저. 매주 채점해 신뢰를 쌓는다.'],
+ ['AI 사이클 지도','간판<br>바이럴','“모두가 메모리 볼 때 보안을 말했다. 다음은 바이오”','국면 타임라인 인포그래픽, 롱폼 영상','과거 사이클 사례를 붙여 ‘감’이 아니라 ‘패턴’임을 보여준다.'],
+ ['섹터 한 장 지도','저장<br>공유','“보안 섹터, 누가 뭘 하는지 한 장으로”','카드뉴스,<br>밸류체인 도식','기업 디테일은 강점이 아니므로 ‘역할과 위치’에 집중한다.'],
+ ['추세 타점','유입<br>전환','“이 대장주, 추세 살아있나 꺾였나”','차트 캡처 + 진입·이탈 기준 한 줄','단독은 약하다. 항상 ‘왜 이 산업인가’와 묶어서 낸다.'],
+ ['콜 기록장','신뢰<br>증빙','“범이 언제 무엇을 말했고 어떻게 됐나”','날짜별 예측·결과 기록, 분기 리뷰','틀린 예측도 함께 공개해야 기록의 신뢰가 산다.']
+];
+document.getElementById('series').innerHTML=series.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');
+const risks=[
+ ['종목 디테일이 얕다','“나무는 잘 모른다”는 지적이 나올 수 있다.','오히려 ‘숲을 보는 사람’으로 포지셔닝하고, 섹터 지도는 역할 중심으로만 다룬다.'],
+ ['매크로는 인기가 없다','어렵고 지루하다는 인식이 강하다.','결론 먼저, 두 갈래 시나리오, 짧은 분량. 어려운 걸 쉽게 바꿔주는 것 자체를 가치로 판다.'],
+ ['예측이 틀릴 때','틀린 예측은 신뢰를 깎는다.','“추세가 꺾이면 판단을 바꾼다”는 원칙을 미리 공개해 두면, 틀려도 “규칙대로 대응했다”는 신뢰가 된다.'],
+ ['규제 리스크','특정 종목 매수·매도를 직접 권하면 유사투자자문 등 규제 이슈가 생길 수 있다.','관점과 기준을 공유하는 표현을 쓰고, 면책 문구를 둔다.']
+];
+document.getElementById('risks').innerHTML=risks.map(r=>`<div class="card or" style="margin:0"><h3>${r[0]}</h3><p>${r[1]}</p><p style="margin:0"><b>대응</b><br>${r[2]}</p></div>`).join('');
+}
+</script>
+</body>
+</html>
